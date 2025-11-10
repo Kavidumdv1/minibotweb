@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAVIDU MD WEB </title>
+  <meta name="description" content="Official B.C.Z Family Free Bot — Get your pair code, contact owners, and join our bot family.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family:'Poppins',sans-serif;
+      background:#000;
+      color:#fff;
+      overflow:hidden;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      transition:all .5s;
+      position:relative;
+    }
+
+    /* Background Video */
+    #bgVideo {
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      object-fit:cover;
+      z-index:-3;
+    }
+
+    canvas#particles {
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      z-index:-2;
+    }
+
+    .glass-box {
+      background:rgba(255,255,255,0.1);
+      border:1px solid rgba(255,255,255,0.2);
+      backdrop-filter:blur(15px);
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 0 40px rgba(0,255,255,0.3);
+      text-align:center;
+      animation:fadeIn 1.5s ease;
+      z-index:1;
+      position:relative;
+    }
+
+    h1 {
+      font-size:2.2rem;
+      background:linear-gradient(90deg,#00f,#0ff,#f0f);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {text-shadow:0 0 10px #00ccff;}
+      to {text-shadow:0 0 30px #ff00ff;}
+    }
+
+    .info {font-size:14px; color:#ccc; margin-top:5px;}
+    .buttons {
+      margin-top:25px;
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+    .btn {
+      padding:14px 25px;
+      background:linear-gradient(90deg,#2C26D9,#24D12A,#D12A24);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      border-radius:12px;
+      box-shadow:0 0 15px #00ccff80;
+      transition:transform .3s, box-shadow .3s;
+    }
+    .btn:hover {
+      transform:translateY(-4px) scale(1.05);
+      box-shadow:0 0 25px #ff00cc;
+    }
+    footer {
+      position:fixed;
+      bottom:15px;
+      text-align:center;
+      color:#00ccff;
+      font-size:14px;
+      animation:fadeIn 2s ease;
+      width:100%;
+      z-index:1;
+    }
+    .footer-icons a {
+      color:#00ccff;
+      margin:0 10px;
+      font-size:22px;
+      transition:.3s;
+    }
+    .footer-icons a:hover {
+      color:#ff00cc;
+      transform:scale(1.2);
+      text-shadow:0 0 10px #ff00cc;
+    }
+    #time {margin-top:5px; color:#aaa;}
+    @keyframes fadeIn {from{opacity:0; transform:translateY(20px);}to{opacity:1; transform:translateY(0);}}
+
+    /* Music Toggle Button */
+    #musicBtn {
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      padding:5px 10px;
+      background:rgba(0,0,0,0.6);
+      border:2px solid #00ccff;
+      border-radius:50px;
+      color:#00ccff;
+      font-size:15px;
+      cursor:pointer;
+      z-index:2;
+      transition:all .3s;
+    }
+    #musicBtn:hover {
+      background:rgba(0,0,0,0.8);
+      color:#ff00cc;
+      transform:scale(1.1);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video id="bgVideo" autoplay muted loop>
+    <source src="https://files.catbox.moe/in0366.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <canvas id="particles"></canvas>
+
+  <div class="glass-box">
+    <h1>LOKU RIKO MINI BOT WEB</h1>
+    <div id="time">Loading time...</div>
+
+    <div class="buttons">
+      <a href="https://lokurikomini-a53259658108.herokuapp.com/" class="btn"><i class="fas fa-link"></i> LOKU RIKO MINI PAIR</a>
+      <a href="https://chat.whatsapp.com/F2zLgJ1loae8WraMn2jdUd?mode=wwt" class="btn"><i class="fas fa-link"></i> LOKU RIKO V2 GROUP</a>
+      <a href="https://wa.me/+94751645330?text=Hello_LOKURIKO_MINI_BOT_OWNER" class="btn"><i class="fas fa-user"></i>LOKU RIKO MINI BOT OWNER </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-icons">
+      <a href="https://t.me/nimahfamily"><i class="fab fa-telegram-plane"></i></a>
+      <a href="https://wa.me/+94788472975"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://github.com/nimahfamily"><i class="fab fa-github"></i></a>
+    </div>
+    <div>© 2025 POWERED BY LOKU RIKO</div>
+  </footer>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/46kplk.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Music Toggle Button -->
+  <button id="musicBtn"><i class="fas fa-music"></i> Music</button>
+
+  <script>
+    // Live Clock
+    function updateTime(){
+      const now = new Date();
+      document.getElementById("time").innerText = now.toLocaleTimeString('si-LK', {timeZone:'Asia/Colombo'});
+      requestAnimationFrame(updateTime);
+    }
+    updateTime();
+
+    // IP Info
+    fetch("https://ipapi.co/json/")
+      .then(res=>res.json())
+      .then(d=>{document.getElementById("ip").innerText=`IP: ${d.ip} | ${d.city}, ${d.country_name}`;})
+      .catch(()=>{document.getElementById("ip").innerText="IP unavailable";});
+
+
+
+    // Music Toggle
+    const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+    let isPlaying = false;
+
+    btn.addEventListener("click", ()=>{
+      if(isPlaying){
+        music.pause();
+        btn.innerHTML='<i class="fas fa-music"></i> ';
+      } else {
+        music.play();
+        btn.innerHTML='<i class="fas fa-volume-up"></i> ';
+      }
+      isPlaying = !isPlaying;
+    });
+  </script>
+
+</body>
+</html>
